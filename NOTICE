@@ -1,9 +1,16 @@
 HC600S LineageOS 18.1 Port — tools (Unofficial)
 Copyright 2026 The HC600S LineageOS Port Contributors
 
-Licensed under the Apache License, Version 2.0 (see LICENSE).
+Apache License, Version 2.0 (see LICENSE) applies to the original code in
+this repository: extract_super.py, build-lineage-wsl.sh,
+make-super-wsl.sh, seed-hckeyboard-prefs.sh, check-release.py and gpsprobe/.
 
-The patch under patches/ modifies files from the Android Open Source Project
-and LineageOS (Apache-2.0); the patch is distributed under Apache-2.0 as well.
+The patch under patches/ modifies files from the Android Open Source
+Project and LineageOS (Apache-2.0); the patch is distributed under
+Apache-2.0 as well. Copyright in the patched upstream files remains with
+their respective authors.
 
-No proprietary vendor binaries are distributed in this repository.
+This repository does not contain OEM binaries, firmware, ROM images,
+device backups or device-unique identifiers. Scripts operate only on files
+you supply from your own device or firmware; running them does not grant
+any licence to third-party material. No warranty is given; see LICENSE.

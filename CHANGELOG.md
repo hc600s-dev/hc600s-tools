@@ -1,5 +1,14 @@
 # Changelog
 
+## v1.0.1 — 2026-12-31
+
+- Added `check-release.py`: release hygiene checker for repos, snapshots
+  and `.tar.gz` archives (forbidden binaries, size limit, identifiers,
+  required licence files, SHA256SUMS verification).
+- Added `.github/workflows/check-release.yml` and expanded `.gitignore`.
+- README/NOTICE: naming note (HC600S / SP-HC600S), explicit licence scope,
+  OTA-not-supported pointer, no absolute compliance claims.
+
 ## v1.0.0 — 2026-12-31
 
 Initial public release.
