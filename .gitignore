@@ -1,0 +1,14 @@
+*.apk
+*.so
+*.img
+*.bin
+*.zip
+*.tar.gz
+*.log
+out/
+logs/
+backups/
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

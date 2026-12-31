@@ -1,0 +1,9 @@
+HC600S LineageOS 18.1 Port — tools (Unofficial)
+Copyright 2026 The HC600S LineageOS Port Contributors
+
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+
+The patch under patches/ modifies files from the Android Open Source Project
+and LineageOS (Apache-2.0); the patch is distributed under Apache-2.0 as well.
+
+No proprietary vendor binaries are distributed in this repository.

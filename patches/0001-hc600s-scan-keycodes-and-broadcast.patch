@@ -1,0 +1,62 @@
+--- a/frameworks/native/include/android/keycodes.h
++++ b/frameworks/native/include/android/keycodes.h
+@@ -776,7 +776,15 @@
+     AKEYCODE_THUMBS_DOWN = 287,
+     /** Used to switch current account that is consuming content.
+      * May be consumed by system to switch current viewer profile. */
+-    AKEYCODE_PROFILE_SWITCH = 288
++    AKEYCODE_PROFILE_SWITCH = 288,
++    /** Barcode scanner trigger key (HC600S). */
++    AKEYCODE_SCAN = 289,
++    /** PTT key (HC600S). */
++    AKEYCODE_PTT = 290,
++    /** Barcode scanner trigger key 1 (HC600S). */
++    AKEYCODE_SCAN_1 = 291,
++    /** Barcode scanner trigger key 2 (HC600S). */
++    AKEYCODE_SCAN_2 = 292
+ 
+     // NOTE: If you add a new keycode here you must also add it to several other files.
+     //       Refer to frameworks/base/core/java/android/view/KeyEvent.java for the full list.
+--- a/frameworks/native/include/input/InputEventLabels.h
++++ b/frameworks/native/include/input/InputEventLabels.h
+@@ -328,6 +328,10 @@
+     DEFINE_KEYCODE(THUMBS_UP),
+     DEFINE_KEYCODE(THUMBS_DOWN),
+     DEFINE_KEYCODE(PROFILE_SWITCH),
++    DEFINE_KEYCODE(SCAN),
++    DEFINE_KEYCODE(PTT),
++    DEFINE_KEYCODE(SCAN_1),
++    DEFINE_KEYCODE(SCAN_2),
+ 
+     { nullptr, 0 }
+ };
+--- a/frameworks/base/core/java/android/view/KeyEvent.java
++++ b/frameworks/base/core/java/android/view/KeyEvent.java
+@@ -830,7 +830,7 @@
+      * @hide
+      */
+     @TestApi
+-    public static final int LAST_KEYCODE = KEYCODE_PROFILE_SWITCH;
++    public static final int LAST_KEYCODE = 292; // KEYCODE_SCAN_2 (HC600S)
+ 
+     // NOTE: If you add a new keycode here you must also add it to:
+     //  isSystem()
+--- a/frameworks/base/services/core/java/com/android/server/policy/PhoneWindowManager.java
++++ b/frameworks/base/services/core/java/com/android/server/policy/PhoneWindowManager.java
+@@ -4258,6 +4258,16 @@
+             return 0;
+         }
+ 
++        // HC600S: barcode scanner trigger keys (KEYCODE_SCAN=289, PTT=290,
++        // SCAN_1=291, SCAN_2=292). Keep stock behavior: forward key down/up to
++        // com.hc.hckeyboardhelper via broadcast so it can drive the scan engine.
++        if (keyCode >= 289 && keyCode <= 292) {
++            Intent scanKeyIntent = new Intent(down
++                    ? "com.android.hc11.KEY_DOWN" : "com.android.hc.KEY_UP");
++            scanKeyIntent.putExtra(down ? "hcKeyCodeDown" : "hcKeyCodeUp", keyCode);
++            mContext.sendBroadcast(scanKeyIntent);
++        }
++
+         // Handle special keys.
+         switch (keyCode) {
+             case KeyEvent.KEYCODE_BACK: {
